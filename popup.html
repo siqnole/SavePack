@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SavePack</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path fill="#b4a7d6" d="M0 96C0 43 43 0 96 0h96V190.7c0 13.4 15.5 20.9 26 12.5L272 160l54 43.2c10.5 8.4 26 .9 26-12.5V0h32 32c17.7 0 32 14.3 32 32V352c0 17.7-14.3 32-32 32v64c17.7 0 32 14.3 32 32s-14.3 32-32 32H384 96c-53 0-96-43-96-96V96zM64 416c0 17.7 14.3 32 32 32H352V384H96c-17.7 0-32 14.3-32 32z"/>
+      </svg>
+      <span class="brand-name">SavePack</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="btn-new-group" title="New Container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          <line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>
+        </svg>
+      </button>
+      <button class="btn-icon" id="btn-open-import-export" title="Import / Export">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+        </svg>
+      </button>
+      <button class="btn-icon" id="btn-new-pack" title="New Group">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input class="search-input" id="search-input" type="text" placeholder="Search packs &amp; links…" />
+    <button class="search-clear hidden" id="search-clear" title="Clear">✕</button>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="quick-actions" id="quick-actions">
+    <button class="btn-quick" id="btn-add-tab" title="Save tab(s) to a pack">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      Save tabs
+    </button>
+    <button class="btn-quick" id="btn-add-all-tabs" title="Save all open tabs to a pack">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+      </svg>
+      Save all tabs
+    </button>
+  </div>
+
+  <!-- PACKS LIST -->
+  <main class="packs-list" id="packs-list">
+    <div class="empty-state" id="empty-state">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+        <path fill="#3d3560" d="M0 96C0 43 43 0 96 0h96V190.7c0 13.4 15.5 20.9 26 12.5L272 160l54 43.2c10.5 8.4 26 .9 26-12.5V0h32 32c17.7 0 32 14.3 32 32V352c0 17.7-14.3 32-32 32v64c17.7 0 32 14.3 32 32s-14.3 32-32 32H384 96c-53 0-96-43-96-96V96zM64 416c0 17.7 14.3 32 32 32H352V384H96c-17.7 0-32 14.3-32 32z"/>
+      </svg>
+      <p>No packs yet.<br/>Click <strong>+</strong> to create your first one.</p>
+    </div>
+  </main>
+
+  <!-- MODALS -->
+
+  <!-- New Pack Modal -->
+  <div class="modal-backdrop hidden" id="modal-new-pack">
+    <div class="modal">
+      <div class="modal-header">
+        <span>New Group</span>
+        <button class="btn-icon modal-close" data-modal="modal-new-pack">✕</button>
+      </div>
+      <input class="modal-input" id="new-pack-name" type="text" placeholder="Pack name…" maxlength="60" />
+      <div class="modal-tags-row">
+        <input class="modal-input" id="new-pack-tags" type="text" placeholder="Tags, comma-separated (optional)" maxlength="120" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-modal="modal-new-pack">Cancel</button>
+        <button class="btn-primary" id="btn-create-pack">Create Pack</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Group Modal -->
+  <div class="modal-backdrop hidden" id="modal-new-group">
+    <div class="modal">
+      <div class="modal-header">
+        <span>New Container</span>
+        <button class="btn-icon modal-close" data-modal="modal-new-group">✕</button>
+      </div>
+      <input class="modal-input" id="new-group-name" type="text" placeholder="Container name…" maxlength="60" />
+      <div class="modal-actions">
+        <button class="btn-secondary" data-modal="modal-new-group">Cancel</button>
+        <button class="btn-primary" id="btn-create-group">Create Container</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Pack Modal -->
+  <div class="modal-backdrop hidden" id="modal-rename-pack">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Rename Group</span>
+        <button class="btn-icon modal-close" data-modal="modal-rename-pack">✕</button>
+      </div>
+      <input class="modal-input" id="rename-pack-name" type="text" maxlength="60" />
+      <div class="modal-actions">
+        <button class="btn-secondary" data-modal="modal-rename-pack">Cancel</button>
+        <button class="btn-primary" id="btn-rename-confirm">Rename</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Group Modal -->
+  <div class="modal-backdrop hidden" id="modal-rename-group">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Rename Container</span>
+        <button class="btn-icon modal-close" data-modal="modal-rename-group">✕</button>
+      </div>
+      <input class="modal-input" id="rename-group-name" type="text" maxlength="60" />
+      <div class="modal-actions">
+        <button class="btn-secondary" data-modal="modal-rename-group">Cancel</button>
+        <button class="btn-primary" id="btn-rename-group-confirm">Rename</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assign Packs to Group Modal -->
+  <div class="modal-backdrop hidden" id="modal-assign-packs">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="assign-group-title">Manage groups in container</span>
+        <button class="btn-icon modal-close" data-modal="modal-assign-packs">✕</button>
+      </div>
+      <div class="assign-packs-list" id="assign-packs-list"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-modal="modal-assign-packs">Cancel</button>
+        <button class="btn-primary" id="btn-assign-confirm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Picker Modal (multi-select) -->
+  <div class="modal-backdrop hidden" id="modal-tab-picker">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <span>Pick tabs to save</span>
+        <button class="btn-icon modal-close" data-modal="modal-tab-picker">✕</button>
+      </div>
+      <div class="tab-picker-toolbar">
+        <button class="btn-text-sm" id="tab-picker-select-all">Select all</button>
+        <button class="btn-text-sm" id="tab-picker-deselect-all">Deselect all</button>
+      </div>
+      <div class="tab-picker-list" id="tab-picker-list"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-modal="modal-tab-picker">Cancel</button>
+        <button class="btn-primary" id="btn-tab-picker-confirm" disabled>Add selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add to Pack Modal (pick which pack) -->
+  <div class="modal-backdrop hidden" id="modal-pick-pack">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="pick-pack-title">Add to pack</span>
+        <button class="btn-icon modal-close" data-modal="modal-pick-pack">✕</button>
+      </div>
+      <div class="pack-picker" id="pack-picker-list"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-modal="modal-pick-pack">Cancel</button>
+        <button class="btn-primary" id="btn-new-pack-from-picker">+ New Group</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Import / Export Modal -->
+  <div class="modal-backdrop hidden" id="modal-import-export">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Import / Export</span>
+        <button class="btn-icon modal-close" data-modal="modal-import-export">✕</button>
+      </div>
+
+      <div class="io-section">
+        <p class="io-label">Export</p>
+        <button class="btn-io" id="btn-export-profile">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export full profile
+          <span class="io-hint">All groups &amp; containers → .json</span>
+        </button>
+        <p class="io-sub">To export a single container or group, use the
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" style="vertical-align:middle">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          button on its header.
+        </p>
+      </div>
+
+      <div class="io-section">
+        <p class="io-label">Import</p>
+        <button class="btn-io" id="btn-import-trigger">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Import from file
+          <span class="io-hint">Profile, container, or group .json</span>
+        </button>
+        <input type="file" id="import-file-input" accept=".json" style="display:none">
+        <p class="io-error hidden" id="import-error"></p>
+        <p class="io-sub">Imported items are always <strong>merged</strong> — nothing is overwritten.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" data-modal="modal-import-export">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

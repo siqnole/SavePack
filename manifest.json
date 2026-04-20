@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "name": "SavePack",
+  "version": "1.0.1",
+  "description": "Save, group, and open sets of links — without keeping them in memory.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "activeTab",
+    "contextualIdentities",
+    "cookies"
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "SavePack",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "32":  "icons/icon32.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16":  "icons/icon16.png",
+    "32":  "icons/icon32.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "savepack@extension",
+      "strict_min_version": "77.0",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "optional": []
+      }
+    }
+  }
+}
